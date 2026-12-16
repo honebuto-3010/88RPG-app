@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./images/icon-180.png">
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+    <meta name="theme-color" content="#0038a8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四国遍路RPG</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/map.css">
+</head>
+
+<body>
+    <header>
+        <h1>SHIKOKU HENRO RPG</h1>
+    </header>
+
+    <!-- メインゲーム画面（地図とステータスのみ・スクロール不要！） -->
+    <div id="game-screen">
+        <!-- 四国グリッドマップ（広々表示） -->
+        <section class="rpg-window" id="main-map-window">
+            <div class="map-top-bar">
+                <span id="area-name">現在 : 徳島エリア</span>
+                <span id="stamps">御朱印 : 1 / 88</span>
+            </div>
+            <div id="mapViewport">
+                <div id="shikokuGrid"></div>
+            </div>
+            <div class="map-legend">
+                <span><i class="dot current"></i>現在地</span>
+                <span><i class="dot cleared"></i>踏破済</span>
+                <span><i class="dot unvisited"></i>札所</span>
+            </div>
+        </section>
+
+        <!-- 旅の状況（道中・体力画面） -->
+        <section class="rpg-window" id="status-window">
+            <p id="temple-number">第1番札所</p>
+            <p id="temple-name">霊山寺</p>
+            <hr>
+            <p id="hp">体力 : 60 / 60</p>
+            <p id="turn">0日目</p>
+            <p id="clear-count">結願回数 : 0回</p>
+        </section>
+    </div>
+
+    <!-- イベントログ用モーダル（移動後やおみくじ後にポップアップ表示） -->
+    <div id="event-modal" class="modal" style="display:none;">
+        <div class="modal-window event-modal-window">
+            <h2 id="event-modal-title">巡礼の記録</h2>
+            <p id="event-log">四国遍路の旅が始まりました</p>
+            <p class="modal-tap-hint">▶ 画面をタップでとじる</p>
+        </div>
+    </div>
+
+    <!-- 進捗データ画面（📊ボタンで切り替え） -->
+    <div id="map-screen">
+        <section class="rpg-window">
+            <h2>巡礼の進捗</h2>
+            <div id="progress-map">
+                <p id="awa-progress"></p>
+                <p id="tosa-progress"></p>
+                <p id="iyo-progress"></p>
+                <p id="sanuki-progress"></p>
+                <br>
+                <p id="current-temple"></p>
+                <p id="remaining-temples"></p>
+                <p id="total-progress"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- メニュー画面 -->
+    <div id="menu-screen">
+        <section class="rpg-window">
+            <h2>メニュー</h2>
+            <button id="save-button">セーブ</button>
+            <button id="load-button">ロード</button>
+            <button id="title-button">タイトルへ戻る</button>
+            <button id="restart-button">はじめから</button>
+        </section>
+    </div>
+
+    <!-- 下固定バー -->
+    <footer id="control-bar">
+        <button id="roll-button">🎲</button>
+        <button id="omikuji-button">⛩</button>
+        <button id="map-tab">📊</button>
+        <button id="menu-button">⚙</button>
+    </footer>
+
+    <!-- 県踏破・結願・ゲームオーバー用モーダル -->
+    <div id="clear-modal" class="modal" style="display:none;">
+        <div class="modal-window">
+            <h2 id="clear-title">徳島踏破</h2>
+            <p id="clear-message">徳島二十三ヶ寺を巡礼した！</p>
+            <p id="clear-next">▶ 画面をタップ/クリックで続行</p>
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("./service-worker.js")
+                    .then(() => {
+                        console.log("Service Worker 登録完了");
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
