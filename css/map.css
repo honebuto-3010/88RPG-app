@@ -1,0 +1,273 @@
+@charset "utf-8";
+
+*,
+::before,
+::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+ul,
+li {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 四国遍路RPG メイングリッドマップ用スタイル */
+#main-map-window {
+    padding: 8px !important;
+}
+
+.map-top-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: #ffd700;
+}
+
+#mapViewport {
+    width: 100% !important;
+    height: calc(100dvh - 305px) !important; /* 画面の縦幅に合わせて地図が自動拡大！ */
+    min-height: 240px !important; /* iPhone SEでも最低240pxを確保 */
+    overflow: auto !important;
+    background-color: #001f5c !important;
+    border: 2px solid #ffffff !important;
+    position: relative !important;
+    display: block !important;
+}
+
+#shikokuGrid {
+    display: grid !important;
+    width: max-content !important;
+    background-color: #001f5c !important;
+    gap: 0 !important;
+    padding: 0 !important;
+}
+
+/* 1マスごとの共通スタイル */
+#shikokuGrid .cell {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    border: none !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-family: 'Press Start 2P', monospace, sans-serif !important;
+    font-size: 8px !important;
+    position: relative !important;
+    user-select: none !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 地形：海 */
+#shikokuGrid .cell.sea {
+    background-color: #001f5c !important;
+}
+
+/* 地形：四国の陸地 */
+#shikokuGrid .cell.land {
+    background-color: #1f6e38 !important;
+}
+
+/* お遍路道（未踏破） */
+#shikokuGrid .cell.road {
+    background-color: #267d42 !important;
+}
+#shikokuGrid .cell.road::after {
+    content: "" !important;
+    display: block !important;
+    background-color: #8c7b56 !important;
+}
+#shikokuGrid .cell.road-h::after { width: 100% !important; height: 4px !important; }
+#shikokuGrid .cell.road-v::after { width: 4px !important; height: 100% !important; }
+#shikokuGrid .cell.road-c::after { width: 8px !important; height: 8px !important; border-radius: 2px !important; }
+
+/* お遍路道（踏破済み） */
+#shikokuGrid .cell.road.cleared::after {
+    background-color: #ffd700 !important;
+    box-shadow: 0 0 4px #ffd700 !important;
+}
+
+/* 札所マス（1〜88） */
+#shikokuGrid .cell.temple {
+    background-color: #1a1a1a !important;
+    color: #cccccc !important;
+    border: 1px solid #888888 !important;
+    border-radius: 2px !important;
+    z-index: 2 !important;
+}
+
+/* クリア済みの札所 */
+#shikokuGrid .cell.temple.cleared {
+    background-color: #b8860b !important;
+    color: #ffffff !important;
+    border-color: #ffd700 !important;
+}
+
+/* 現在地（札所でも道マスでも赤く点滅！） */
+#shikokuGrid .cell.current {
+    background-color: #e60012 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 3px !important;
+    z-index: 4 !important;
+    animation: blinkCurrent 0.7s infinite alternate !important;
+}
+
+#shikokuGrid .cell.road.current::after {
+    display: none !important;
+}
+
+@keyframes blinkCurrent {
+    from { transform: scale(1); box-shadow: 0 0 4px #ff3333; }
+    to { transform: scale(1.18); box-shadow: 0 0 10px #ffff00; }
+}
+
+/* 凡例 */
+.map-legend {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #ffffff;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+.dot.current { background-color: #e60012; border: 1px solid #fff; }
+.dot.cleared { background-color: #b8860b; border: 1px solid #ffd700; }
+.dot.unvisited { background-color: #1a1a1a; border: 1px solid #888; }
+
+/* =========================================
+   地図拡大＋ステータス2段構成（iPhone SE最適化）
+========================================= */
+header {
+    padding: 6px 10px !important;
+    margin-bottom: 6px !important;
+}
+header h1 {
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+#game-screen .rpg-window {
+    margin-bottom: 8px !important;
+    padding: 8px 10px !important;
+}
+
+/* 上段：地図を大きく広々と表示 */
+#mapViewport {
+    height: 255px !important;
+}
+
+/* 下段：札所名・体力・番号など */
+#status-window {
+    padding: 8px 12px !important;
+}
+#status-window p {
+    margin: 5px 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+#status-window hr {
+    margin: 6px 0 !important;
+}
+
+/* イベントログ用モーダル */
+#event-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.72);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 900;
+}
+
+.event-modal-window {
+    width: 88% !important;
+    max-width: 340px !important;
+    padding: 16px !important;
+    text-align: left !important;
+}
+
+.event-modal-window h2 {
+    font-size: 14px !important;
+    color: #ffd700 !important;
+    margin-bottom: 10px !important;
+    text-align: center !important;
+    border-bottom: 1px solid #ffffff;
+    padding-bottom: 6px;
+}
+
+#event-log {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    white-space: pre-line !important;
+    margin: 10px 0 14px 0 !important;
+    min-height: 60px;
+}
+
+.modal-tap-hint {
+    font-size: 11px !important;
+    color: #ffd700 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    animation: blinkHint 1s infinite alternate;
+}
+
+@keyframes blinkHint {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* サイコロの出目カットイン表示 */
+.dice-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #002b80;
+    color: #ffd700;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px #000000, 0 4px 12px rgba(0, 0, 0, 0.8);
+    padding: 12px 22px;
+    font-family: 'Press Start 2P', monospace, sans-serif;
+    font-size: 20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: popDice 0.25s ease-out;
+}
+
+@keyframes popDice {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* iPhone 16 Pro Max などの大画面でも下の余白を完全に埋める */
+#mapViewport {
+    height: calc(100vh - 335px) !important;
+    min-height: 245px !important;
+}
