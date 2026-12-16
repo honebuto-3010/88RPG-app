@@ -1,4 +1,4 @@
-const CACHE_NAME = "henro-rpg-v1";
+const CACHE_NAME = "henro-rpg-v2";
 
 const urlsToCache = [
     "./",
