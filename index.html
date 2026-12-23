@@ -96,6 +96,46 @@
         <button id="menu-button">⚙</button>
     </footer>
 
+        <!-- 札所アクション選択モーダル（おみくじ or ご当地クイズ） -->
+    <div id="temple-action-modal" class="modal" style="display:none;">
+        <div class="modal-window quiz-modal-window">
+            <h2>⛩ 札所での過ごし方</h2>
+            <p>どちらを行いますか？</p>
+            <div class="quiz-choices">
+                <button id="choose-omikuji-btn" class="quiz-choice-btn">⛩ おみくじを引く（運試し）</button>
+                <button id="choose-quiz-btn" class="quiz-choice-btn">📜 ご当地クイズ（正解でHP+6）</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ご当地クイズ用モーダル -->
+    <div id="quiz-modal" class="modal" style="display:none;">
+        <div class="modal-window quiz-modal-window">
+            <h2 id="quiz-title">📜 徳島のご当地クイズ</h2>
+            <p id="quiz-category" class="quiz-badge">【食・特産品】</p>
+            <p id="quiz-question">ここに問題文が入ります</p>
+            <div id="quiz-choices" class="quiz-choices"></div>
+            <div id="quiz-result" style="display:none;">
+                <p id="quiz-judge"></p>
+                <p id="quiz-explanation"></p>
+                <button id="quiz-close-btn">旅をつづける</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ★ここに4枚のおみくじ札用モーダルを追加！ -->
+    <div id="omikuji-modal" class="modal" style="display:none;">
+        <div class="modal-window quiz-modal-window">
+            <h2>⛩ おみくじ</h2>
+            <p id="omikuji-guide">4枚のお札から1枚を選んでください</p>
+            <div id="omikuji-cards" class="omikuji-cards"></div>
+            <div id="omikuji-result-area" style="display:none;">
+                <p id="omikuji-result-msg"></p>
+                <button id="omikuji-close-btn">旅をつづける</button>
+            </div>
+        </div>
+    </div>
+    
     <!-- 県踏破・結願・ゲームオーバー用モーダル -->
     <div id="clear-modal" class="modal" style="display:none;">
         <div class="modal-window">
@@ -107,6 +147,7 @@
 
     <script src="js/audio.js"></script>
     <script src="js/map.js"></script>
+    <script src="js/quiz.js"></script>
     <script src="js/game.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
