@@ -38,8 +38,14 @@ body {
         margin-inline: auto;
 }
 
-#map-screen {
-    display: none;
+#menu-screen {
+    position: relative;
+    z-index: 100;
+}
+#menu-screen button {
+    position: relative;
+    z-index: 101;
+    cursor: pointer;
 }
 
 /* ===================================
@@ -346,6 +352,115 @@ button:hover {
     }
 
 }
+
+.quiz-modal-window {
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+.quiz-badge {
+    display: inline-block;
+    background: #d97706;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+.quiz-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+.quiz-choice-btn {
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #fff;
+    background: #1e293b;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.quiz-choice-btn:active {
+    background: #334155;
+}
+#quiz-result {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #94a3b8;
+}
+#quiz-judge {
+    font-weight: bold;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+#quiz-close-btn {
+    margin-top: 12px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.omikuji-cards {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.omikuji-card {
+    width: 68px;
+    height: 110px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    background: #991b1b; /* 裏面：神社らしい朱色 */
+    color: #fef08a;
+    font-size: 1.1rem;
+    font-weight: bold;
+    writing-mode: vertical-rl; /* 縦書きでおみくじ感を演出 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.omikuji-card:active {
+    transform: scale(0.95);
+}
+
+/* 表にめくられた状態 */
+.omikuji-card.revealed {
+    writing-mode: horizontal-tb;
+    font-size: 1.25rem;
+    cursor: default;
+}
+
+/* 自分が選んだお札の強調 */
+.omikuji-card.selected {
+    border: 3px solid #fde047;
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.9);
+    transform: translateY(-6px);
+}
+
+/* 選ばなかったお札（ネタバレ表示） */
+.omikuji-card.unselected {
+    opacity: 0.55;
+}
+
+.card-daikichi { background: #dc2626; color: #fef08a; }
+.card-chukichi { background: #d97706; color: #ffffff; }
+.card-kichi    { background: #2563eb; color: #ffffff; }
+.card-kyo      { background: #4c1d95; color: #e9d5ff; } /* ★追加：凶（不吉な濃い紫色） */
+
+#omikuji-close-btn {
+    margin-top: 10px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
 /* ===================================
    スマホ・タブレット対応
 =================================== */
@@ -398,3 +513,4 @@ button:hover {
     }
 
 }
+
