@@ -360,7 +360,7 @@ function drawOmikuji() {
         { label: "大吉", hp: 10, cls: "card-daikichi", msg: "😁 大吉！！特大のお接待を受けて体力が10回復した！" },
         { label: "中吉", hp: 4, cls: "card-chukichi", msg: "😊 中吉！心が晴れやかになり体力が4回復した！" },
         { label: "吉", hp: 2, cls: "card-kichi", msg: "🙂 吉！穏やかな気持ちで参拝し体力が2回復した。" },
-        { label: "凶", hp: -3, cls: "card-kyo", msg: "😱 凶……！足が重くなり体力が3減ってしまった……。" }
+        { label: "凶", hp: -5, cls: "card-kyo", msg: "😱 凶……！足が重くなり体力が5減ってしまった……。" }
     ];
     for (let i = fortunes.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
